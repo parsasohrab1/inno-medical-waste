@@ -1,0 +1,50 @@
+{
+  "package": "inno_medical_waste",
+  "maturity_claim": 5,
+  "downloaded_utc": "2026-12-15T06:56:16.710922+00:00",
+  "licence": {
+    "eurostat": "Eurostat data reuse policy (free reuse with attribution; https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+    "eric": "UK Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)"
+  },
+  "sources": {
+    "eurostat_table": "env_wasgen \u2014 Generation of waste by waste category, hazardousness and NACE Rev. 2 activity; waste=W05 Health care and biological wastes",
+    "eric": "NHS England Estates Returns Information Collection (ERIC) 2022/23 Site Level Data"
+  },
+  "files": {
+    "tonnes": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ_NHAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+      "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_T.csv",
+      "bytes": 33418,
+      "sha256": "244104bc86b1ac7ced1477281448acbf00e4af82f179bdd090a6e64b5b33daae",
+      "downloaded": false
+    },
+    "kg_hab": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.KG_HAB.HAZ_NHAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+      "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_KG_HAB.csv",
+      "bytes": 34069,
+      "sha256": "814305e1adb3cf3759e5583b7ef89b9cb198b880b5f82eb0ac2fcb411ab3035e",
+      "downloaded": false
+    },
+    "haz_tonnes": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+      "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_HAZ_T.csv",
+      "bytes": 31238,
+      "sha256": "8239416cf953cb878713c844839a987d56763eb02af900073c8432b55cd81073",
+      "downloaded": false
+    },
+    "ep_hh_tonnes": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ_NHAZ.EP_HH.W05.?format=SDMX-CSV&compressed=false",
+      "path": "data/raw/eurostat_env_wasgen_W05_EP_HH_T.csv",
+      "bytes": 29995,
+      "sha256": "fc3828f2f51dd52aea9f3522a9fbdfb3e8936c2eb490491ec7d5447399249c61",
+      "downloaded": false
+    },
+    "eric": {
+      "url": "https://files.digital.nhs.uk/F0/5A4990/ERIC%20-%202022_23%20-%20Report.xlsx",
+      "path": "data/raw/eric_2022_23_report.xlsx",
+      "bytes": 3444442,
+      "sha256": "c360e413ef37f2fd3ef2f35745a1ffc95df3164390c1dd357625d381dd8ff3d1",
+      "downloaded": false
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "package": "inno_medical_waste",
+  "maturity_level": 5,
+  "generated_utc": "2026-12-15T06:57:42.158414+00:00",
+  "runtime_s": 16.077,
+  "claim_limits": [
+    "Software methods study on public aggregate statistics \u2014 not a hospital deployment.",
+    "No closed-loop waste control, no clinical decision support, no regulatory certification claim.",
+    "Injected anomalies evaluate detector sensitivity on real baselines; they are not field-observed violations.",
+    "ERIC is a single reporting year; temporal generalization beyond Eurostat panel is not claimed."
+  ],
+  "data": {
+    "manifest": {
+      "package": "inno_medical_waste",
+      "maturity_claim": 5,
+      "downloaded_utc": "2026-12-15T06:56:16.710922+00:00",
+      "licence": {
+        "eurostat": "Eurostat data reuse policy (free reuse with attribution; https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+        "eric": "UK Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)"
+      },
+      "sources": {
+        "eurostat_table": "env_wasgen \u2014 Generation of waste by waste category, hazardousness and NACE Rev. 2 activity; waste=W05 Health care and biological wastes",
+        "eric": "NHS England Estates Returns Information Collection (ERIC) 2022/23 Site Level Data"
+      },
+      "files": {
+        "tonnes": {
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ_NHAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+          "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_T.csv",
+          "bytes": 33418,
+          "sha256": "244104bc86b1ac7ced1477281448acbf00e4af82f179bdd090a6e64b5b33daae",
+          "downloaded": false
+        },
+        "kg_hab": {
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.KG_HAB.HAZ_NHAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+          "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_KG_HAB.csv",
+          "bytes": 34069,
+          "sha256": "814305e1adb3cf3759e5583b7ef89b9cb198b880b5f82eb0ac2fcb411ab3035e",
+          "downloaded": false
+        },
+        "haz_tonnes": {
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ.TOTAL_HH.W05.?format=SDMX-CSV&compressed=false",
+          "path": "data/raw/eurostat_env_wasgen_W05_TOTAL_HH_HAZ_T.csv",
+          "bytes": 31238,
+          "sha256": "8239416cf953cb878713c844839a987d56763eb02af900073c8432b55cd81073",
+          "downloaded": false
+        },
+        "ep_hh_tonnes": {
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/env_wasgen/A.T.HAZ_NHAZ.EP_HH.W05.?format=SDMX-CSV&compressed=false",
+          "path": "data/raw/eurostat_env_wasgen_W05_EP_HH_T.csv",
+          "bytes": 29995,
+          "sha256": "fc3828f2f51dd52aea9f3522a9fbdfb3e8936c2eb490491ec7d5447399249c61",
+          "downloaded": false
+        },
+        "eric": {
+          "url": "https://files.digital.nhs.uk/F0/5A4990/ERIC%20-%202022_23%20-%20Report.xlsx",
+          "path": "data/raw/eric_2022_23_report.xlsx",
+          "bytes": 3444442,
+          "sha256": "c360e413ef37f2fd3ef2f35745a1ffc95df3164390c1dd357625d381dd8ff3d1",
+          "downloaded": false
+        }
+      }
+    },
+    "processed": {
+      "eurostat_rows": 384,
+      "eurostat_geos": 39,
+      "eurostat_years": [
+        2004,
+        2006,
+        2008,
+        2010,
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "eric_sites": 2722,
+      "paths": {
+        "panel": "data/processed/eurostat_w05_panel.csv",
+        "eric": "data/processed/eric_2022_23_sites.csv"
+      }
+    }
+  },
+  "eurostat_holdout": {
+    "split": {
+      "train_years": "<=2016",
+      "calib_years": "2014-2016",
+      "test_years": ">=2018",
+      "n_train": 239,
+      "n_test": 143,
+      "n_injected": 21,
+      "n_geos": 37
+    },
+    "methods": {
+      "zscore_yoy": {
+        "precision": 0.5,
+        "recall": 0.5714285714285714,
+        "fpr": 0.09836065573770492,
+        "tp": 12,
+        "fp": 12,
+        "fn": 9,
+        "tn": 110,
+        "n_alerts": 24,
+        "n_pos": 21,
+        "roc_auc": 0.759367681498829,
+        "average_precision": 0.39691822189675696,
+        "roc_auc_bootstrap": {
+          "mean": 0.7592965256499009,
+          "lo": 0.6183473067915692,
+          "hi": 0.8843606325863678
+        },
+        "ap_bootstrap": {
+          "mean": 0.43048124848749725,
+          "lo": 0.25515892622827885,
+          "hi": 0.650889094182559
+        }
+      },
+      "peer_iqr": {
+        "precision": 0.6,
+        "recall": 0.5714285714285714,
+        "fpr": 0.06557377049180328,
+        "tp": 12,
+        "fp": 8,
+        "fn": 9,
+        "tn": 114,
+        "n_alerts": 20,
+        "n_pos": 21,
+        "roc_auc": 0.7724434035909447,
+        "average_precision": 0.5640818465164386,
+        "roc_auc_bootstrap": {
+          "mean": 0.7765499185706275,
+          "lo": 0.6339286885245903,
+          "hi": 0.8894030283037332
+        },
+        "ap_bootstrap": {
+          "mean": 0.5706417487361758,
+          "lo": 0.360372282909142,
+          "hi": 0.750151418480266
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.6,
+        "recall": 0.7142857142857143,
+        "fpr": 0.08196721311475409,
+        "tp": 15,
+        "fp": 10,
+        "fn": 6,
+        "tn": 112,
+        "n_alerts": 25,
+        "n_pos": 21,
+        "roc_auc": 0.8721701795472288,
+        "average_precision": 0.5585794712161203,
+        "roc_auc_bootstrap": {
+          "mean": 0.871093939339781,
+          "lo": 0.7953067708333333,
+          "hi": 0.9376891480017203
+        },
+        "ap_bootstrap": {
+          "mean": 0.5758281456655002,
+          "lo": 0.37885030070804854,
+          "hi": 0.760368917792425
+        }
+      },
+      "conformal_mad": {
+        "precision": 0.18823529411764706,
+        "recall": 0.7619047619047619,
+        "fpr": 0.5655737704918032,
+        "tp": 16,
+        "fp": 69,
+        "fn": 5,
+        "tn": 53,
+        "n_alerts": 85,
+        "n_pos": 21,
+        "roc_auc": 0.7195550351288056,
+        "average_precision": 0.4275954393176036,
+        "roc_auc_bootstrap": {
+          "mean": 0.7171881918871573,
+          "lo": 0.5806722222222221,
+          "hi": 0.8551176808563501
+        },
+        "ap_bootstrap": {
+          "mean": 0.44465549851427527,
+          "lo": 0.2598708513837027,
+          "hi": 0.653755625288
+        }
+      }
+    },
+    "loo_peer_summary": {
+      "year": 2024,
+      "n": 33,
+      "mad_z_p50": 1.0,
+      "mad_z_p95": 3.0
+    }
+  },
+  "eric_external": {
+    "external_region": "NORTH WEST COMMISSIONING REGION",
+    "n_train_sites": 2349,
+    "n_test_sites": 373,
+    "n_injected": 45,
+    "methods": {
+      "zscore_intensity": {
+        "precision": 0.21511627906976744,
+        "recall": 0.8222222222222222,
+        "fpr": 0.4115853658536585,
+        "tp": 37,
+        "fp": 135,
+        "fn": 8,
+        "tn": 193,
+        "n_alerts": 172,
+        "n_pos": 45,
+        "roc_auc": 0.7053184281842818,
+        "average_precision": 0.19832110619254456,
+        "roc_auc_bootstrap": {
+          "mean": 0.70652618766232,
+          "lo": 0.6452829161028745,
+          "hi": 0.7686274947787598
+        }
+      },
+      "peer_iqr": {
+        "precision": 0.09090909090909091,
+        "recall": 0.044444444444444446,
+        "fpr": 0.06097560975609756,
+        "tp": 2,
+        "fp": 20,
+        "fn": 43,
+        "tn": 308,
+        "n_alerts": 22,
+        "n_pos": 45,
+        "roc_auc": 0.49515582655826557,
+        "average_precision": 0.1453524654651309,
+        "roc_auc_bootstrap": {
+          "mean": 0.4957963014264365,
+          "lo": 0.4260398116953968,
+          "hi": 0.5587442154144739
+        }
+      },
+      "isolation_forest": {
+        "precision": 0.5,
+        "recall": 0.3111111111111111,
+        "fpr": 0.042682926829268296,
+        "tp": 14,
+        "fp": 14,
+        "fn": 31,
+        "tn": 314,
+        "n_alerts": 28,
+        "n_pos": 45,
+        "roc_auc": 0.8122289972899729,
+        "average_precision": 0.45615410595324724,
+        "roc_auc_bootstrap": {
+          "mean": 0.813622560703765,
+          "lo": 0.7509475179320785,
+          "hi": 0.8747160833622422
+        }
+      },
+      "conformal_mad": {
+        "precision": 0.6,
+        "recall": 0.2,
+        "fpr": 0.018292682926829267,
+        "tp": 9,
+        "fp": 6,
+        "fn": 36,
+        "tn": 322,
+        "n_alerts": 15,
+        "n_pos": 45,
+        "roc_auc": 0.6664634146341464,
+        "average_precision": 0.3221860523168817,
+        "roc_auc_bootstrap": {
+          "mean": 0.6658377137760428,
+          "lo": 0.5974435391735923,
+          "hi": 0.733730977916022
+        }
+      }
+    },
+    "intensity_summary": {
+      "train_median": 0.5903187721369539,
+      "test_median": 0.1534526854219949,
+      "train_p95": 9.815289748893068
+    }
+  },
+  "headline": {
+    "eurostat_best_method": "isolation_forest",
+    "eurostat_roc_auc": 0.8721701795472288,
+    "eurostat_average_precision": 0.5585794712161203,
+    "eurostat_recall": 0.7142857142857143,
+    "eurostat_precision": 0.6,
+    "eric_best_method": "isolation_forest",
+    "eric_roc_auc": 0.8122289972899729,
+    "eric_recall": 0.3111111111111111,
+    "eric_precision": 0.5
+  },
+  "figures": [
+    "figures/fig1_eurostat_kg_hab_timeseries.png",
+    "figures/fig2_eurostat_method_comparison.png",
+    "figures/fig3_eric_intensity_hist.png",
+    "figures/fig4_eric_method_comparison.png",
+    "figures/fig5_graphical_abstract.png"
+  ],
+  "reproduce": "PYTHONPATH=src python -m inno_medical_waste maturity5"
+}

@@ -1,52 +1,67 @@
 # inno-medical-waste
 
-**رهگیری پسماند بیمارستانی**
+**Hospital Waste Tracking & Compliance**
 
-> وضعیت: **TRL 4** — نمونه‌ی آزمایشگاهی با اعتبارسنجی اجزا روی **داده‌ی مصنوعی** (بدون داده‌ی بیمار). برای ارزیابی بالینی یا میدانی آماده نیست. ← [مستندات TRL](docs/TRL.md)
+Maturity level **5** — validated prototype on **real public** healthcare-waste statistics (Eurostat + NHS ERIC), with a reproducible one-command pipeline, tests, held-out/external evaluation, figures, and `results/results.json`.
 
-## نیاز شناسایی‌شده
-پسماند عفونی و خطرناک با ثبت و رهگیری ناقص.
+Lab chain-of-custody / QR components remain available; they are **not** claimed as hospital field deployment.
 
-## محصول
-ثبت، رهگیری و گزارش‌دهی پسماند از تولید تا دفع.
+## Maturity level 5 evidence
 
-## کاربران و ذی‌نفعان
-مدیریت محیط بیمارستان، سازمان محیط زیست
+| Item | Detail |
+|---|---|
+| **Primary public data** | Eurostat `env_wasgen`, waste category **W05** (Health care and biological wastes), NACE `TOTAL_HH`, units tonnes / kg per capita / hazardous tonnes. API SDMX-CSV. |
+| **External public data** | NHS England **ERIC 2022/23** Site Level Data — clinical waste volumes & costs, occupied floor area (UK Open Government Licence v3.0). |
+| **Download date (UTC)** | Recorded in `data/raw/manifest.json` (also SHA-256 in `data/raw/checksums.sha256`). |
+| **Licence** | Eurostat reuse policy (attribution); ERIC under [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). |
+| **Reproduce (one command)** | `pip install -r requirements.txt && PYTHONPATH=src python -m inno_medical_waste maturity5` |
+| **Outputs** | `results/results.json`, `figures/fig1`–`fig5`, `data/processed/*.csv` |
+| **Held-out protocol** | Eurostat: train ≤2016, conformal calib 2014–2016, test ≥2018 with **injected** anomalies on real baselines. |
+| **External protocol** | ERIC: train on all commissioning regions except one held-out region; inject site-level intensity/cost anomalies. |
+| **Baselines** | YoY z-score, peer IQR, Isolation Forest, conformal MAD residual scoring. |
+| **Headline metrics** | See `results/results.json` → `headline` (Isolation Forest best ROC-AUC on both Eurostat hold-out and ERIC external in the reference run). |
 
-## قابلیت‌های هدف
-- ثبت وزن و نوع پسماند
-- رهگیری با QR
-- گزارش انطباق
+### Honest limits (do not over-claim)
 
-## داده
-وزن، نوع، بخش، شرکت حمل. در مراحل اولیه فقط داده‌ی مصنوعی یا بی‌نام‌شده استفاده می‌شود.
+- Software methods study on **public aggregate / estates statistics** — **not** a hospital deployment, **not** closed-loop control, **not** clinical decision support, **not** regulatory certification.
+- Injected anomalies measure detector sensitivity on real series; they are **not** field-observed custody violations.
+- ERIC is a **single** reporting year; multi-year site temporal generalization is not claimed.
+- QR / stage-tracking rules use illustrative time/weight thresholds; official ministry limits must be configured before any operational use.
 
-## ریسک‌ها و محدودیت‌ها
-نیاز به ثبت میدانی؛ هماهنگی با پیمانکار.
+## Product scope
 
-## مسیر پیشنهادی
-1. ✅ TRL 1 → 2: تعریف نیاز و معیار موفقیت (جدول معیارها در [docs/TRL.md](docs/TRL.md)).
-2. ✅ TRL 3: نمونه‌ی آزمایشگاهی روی داده‌ی مصنوعی همراه با تست.
-3. ✅ TRL 4: اعتبارسنجی اجزا در آزمایشگاه با تست‌های خودکار (CI روی هر push).
-4. ⬜ TRL 5: اعتبارسنجی در محیط مرتبط با داده‌ی واقعی بی‌نام‌شده — نیازمندی‌ها در [docs/TRL.md](docs/TRL.md).
+- Register and track waste bags (QR with mod-97 check digits; five custody stages; six compliance rules) — lab path.
+- **Public-data compliance analytics:** country-year and site-level waste-stream anomaly / compliance scoring with false-alarm-aware thresholds.
 
-## یادداشت
-این ریپو بخشی از مجموعه‌ی `inno-medical-*` برای دانشگاه‌های علوم پزشکی و وزارت بهداشت است. هیچ‌یک از خروجی‌ها جایگزین قضاوت بالینی نیست.
+## Quick start
 
-## راه‌اندازی سریع
 ```bash
-pip install -r requirements.txt           # فقط numpy
+pip install -r requirements.txt
 export PYTHONPATH=src
-python -m inno_medical_waste generate --out data/sample # تولید داده‌ی مصنوعی (قطعی با seed)
-python -m inno_medical_waste validate                   # اجرای معیارهای TRL 4 روی ۳ seed
+
+# Maturity level 5 public-data evaluation (downloads if needed; writes results + figures)
+python -m inno_medical_waste maturity5
+
+# Optional lab components (synthetic custody records)
+python -m inno_medical_waste generate --out data/sample
+python -m inno_medical_waste validate
 python -m inno_medical_waste demo
 python -m unittest discover -s tests -v
 ```
 
-## آنچه پیاده‌سازی شده
-شناسه‌ی QR ۱۶ رقمی با ارقام کنترلی (mod 97)، رهگیری ۵ مرحله، ۶ قاعده‌ی انطباق، گزارش انطباق به تفکیک بخش.
+## Reference headline numbers (from committed `results/results.json`)
 
-## نتیجه‌ی اعتبارسنجی (داده‌ی مصنوعی)
-نتیجه‌ی کامل: [docs/VALIDATION.md](docs/VALIDATION.md) · کارت داده: [docs/DATA_CARD.md](docs/DATA_CARD.md)
+Re-run to refresh; manuscript numbers must match the JSON from the same run.
 
-> ⚠️ همه‌ی اعداد روی داده‌ی مصنوعی‌اند و ادعای عملکرد بالینی یا میدانی نیستند.
+- Eurostat hold-out (37 countries, test ≥2018, 21 injected): Isolation Forest **ROC-AUC ≈ 0.87**, recall ≈ 0.71, precision ≈ 0.60.
+- ERIC external region hold-out (≈373 test sites): Isolation Forest **ROC-AUC ≈ 0.81**.
+
+Bootstrap 95% intervals are stored under each method in `results/results.json`.
+
+## Data card
+
+See [docs/DATA_CARD.md](docs/DATA_CARD.md). Raw files live under `data/raw/` with checksums.
+
+## Notes
+
+Author of the associated journal pack: **Mohammad Parsa Sohrabi** (محمد پارسا سهرابی). Independent researcher. Outputs support environmental / estates analytics research only.
