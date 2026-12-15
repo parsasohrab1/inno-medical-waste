@@ -4,10 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "inno-medical-waste"
-version = "0.4.0"
-description = "inno-medical-waste: TRL 4 lab prototype validated on synthetic data"
+version = "0.5.0"
+description = "Hospital waste tracking & compliance scoring — maturity level 5 public-data validation"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26"]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "scikit-learn>=1.3",
+  "scipy>=1.11",
+  "openpyxl>=3.1",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

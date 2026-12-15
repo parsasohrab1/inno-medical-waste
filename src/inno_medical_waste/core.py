@@ -1,6 +1,8 @@
 """Medical-waste chain-of-custody: QR code with check digits, stage tracking and compliance rules.
 
-Lab prototype on SYNTHETIC data only (TRL 4). Time limits are illustrative placeholders to be set from the ministry's regulation.
+Lab component checks use synthetic chain-of-custody records (maturity level 4 lab path).
+Public-data maturity level 5 evaluation lives in `public_data` / `eval_public`.
+Time limits are illustrative placeholders to be set from the applicable regulation.
 """
 import numpy as np
 
